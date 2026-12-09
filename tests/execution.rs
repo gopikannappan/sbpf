@@ -4933,6 +4933,12 @@ fn test_access_violation_handler() {
                     3,
                     stored,
                 ),
+                // `r0` is backed by a register the sysv64 call clobbers.
+                (
+                    format!("mov64 r0, 0x11223344\nstx{size} [r1], r0\nldx{size} r0, [r1]"),
+                    4,
+                    stored,
+                ),
             ] {
                 let config = Config {
                     enabled_sbpf_versions: version..=version,
